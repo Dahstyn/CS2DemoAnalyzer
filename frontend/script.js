@@ -344,9 +344,14 @@ uploadButton.addEventListener("click", async () => {
     const file = demoFileInput.files[0];
 
     if (!file) {
-        alert("Please select a demo file.");
+        alert("Bitte wähle eine passende Demodatei aus um die Analyse zu beginnen.");
         return;
     }
+    if (!file.name.toLowerCase().endsWith(".dem")) {
+        alert("Bitte wähle eine passende Demodatei mit der Dateiendung .dem aus um die Analyse zu beginnen.");
+        return;
+    }
+
     loader.hidden = false;
     uploadButton.disabled = true;
 
@@ -373,7 +378,7 @@ uploadButton.addEventListener("click", async () => {
         displayMatch(data);
     } catch (error) {
         console.error(error);
-        alert("Die Datei konnte nicht hochgeladen werden.");
+        alert("Die Datei konnte nicht hochgeladen werden. Bitte wähle eine vollständige Demodatei aus.");
     }finally{
         loader.hidden = true;
         uploadButton.disabled = false;
