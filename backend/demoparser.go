@@ -80,6 +80,35 @@ func parse(demoPath string) (dto.MatchData, error) {
 		mapMetadata = ex.GetMapMetadata(message.GetMapName())
 		mapName = message.GetMapName()
 	})
+	parser.RegisterEventHandler(func(con events.PlayerConnect) {
+		player := mapPlayer(con.Player)
+		players = append(players, player)
+	})
+
+	parser.RegisterEventHandler(func(rs events.RoundStart) {
+		roundNumber++
+		if roundNumber == 13 {
+			ctHalftimeScore := parser.GameState().TeamCounterTerrorists().Score()
+			tHalftimeScore := parser.GameState().TeamTerrorists().Score()
+			halftimeScore = mapScore(ctHalftimeScore, tHalftimeScore)
+
+		}
+		round := mapRoundStart(roundNumber)
+		for _, player := range parser.GameState().Participants().Playing() {
+			round.PlayerEconomy = append(round.PlayerEconomy, mapPlayerEconomy(player))
+		}
+		if roundNumber == 1 {
+			addStartingTeam(round, players)
+		}
+		rounds = append(rounds, round)
+
+	})
+	parser.RegisterEventHandler(func(re events.RoundEnd) {
+		rounds[roundNumber-1].Winner = mapTeam(re.Winner)
+		rounds[roundNumber-1].RoundEndReason = mapRoundEndReason(re.Reason)
+
+	})
+
 	parser.RegisterEventHandler(func(event events.Kill) {
 		if event.Victim == nil {
 			return
@@ -111,35 +140,6 @@ func parse(demoPath string) (dto.MatchData, error) {
 		}
 
 		kills = append(kills, kill)
-	})
-
-	parser.RegisterEventHandler(func(con events.PlayerConnect) {
-		player := mapPlayer(con.Player)
-		players = append(players, player)
-	})
-
-	parser.RegisterEventHandler(func(rs events.RoundStart) {
-		roundNumber++
-		if roundNumber == 13 {
-			ctHalftimeScore := parser.GameState().TeamCounterTerrorists().Score()
-			tHalftimeScore := parser.GameState().TeamTerrorists().Score()
-			halftimeScore = mapScore(ctHalftimeScore, tHalftimeScore)
-
-		}
-		round := mapRoundStart(roundNumber)
-		for _, player := range parser.GameState().Participants().Playing() {
-			round.PlayerEconomy = append(round.PlayerEconomy, mapPlayerEconomy(player))
-		}
-		if roundNumber == 1 {
-			addStartingTeam(round, players)
-		}
-		rounds = append(rounds, round)
-
-	})
-	parser.RegisterEventHandler(func(re events.RoundEnd) {
-		rounds[roundNumber-1].Winner = mapTeam(re.Winner)
-		rounds[roundNumber-1].RoundEndReason = mapRoundEndReason(re.Reason)
-
 	})
 
 	parser.RegisterEventHandler(func(e events.AnnouncementWinPanelMatch) {
