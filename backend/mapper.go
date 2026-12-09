@@ -30,7 +30,6 @@ func mapPlayerEconomy(p *common.Player) dto.PlayerEconomy {
 	}
 }
 
-// p.GetTeam() = nil abfangen
 func mapPlayer(p *common.Player) dto.Player {
 	if p == nil {
 		return dto.Player{}

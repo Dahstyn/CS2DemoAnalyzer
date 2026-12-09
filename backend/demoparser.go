@@ -77,8 +77,9 @@ func parse(demoPath string) (dto.MatchData, error) {
 	defer parser.Close()
 
 	parser.RegisterNetMessageHandler(func(message *msg.CSVCMsg_ServerInfo) {
-		mapMetadata = ex.GetMapMetadata(message.GetMapName())
 		mapName = message.GetMapName()
+		mapMetadata = ex.GetMapMetadata(mapName)
+
 	})
 	parser.RegisterEventHandler(func(con events.PlayerConnect) {
 		player := mapPlayer(con.Player)

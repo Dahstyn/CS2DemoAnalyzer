@@ -348,7 +348,7 @@ uploadButton.addEventListener("click", async () => {
         return;
     }
     if (!file.name.toLowerCase().endsWith(".dem")) {
-        alert("Bitte wähle eine passende Demodatei mit der Dateiendung .dem aus um die Analyse zu beginnen.");
+        alert("Bitte wähle eine passende Demodatei mit der Dateiendung .dem aus, um die Analyse zu beginnen.");
         return;
     }
 
