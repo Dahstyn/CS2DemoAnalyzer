@@ -17,6 +17,12 @@ func mapPosition(position r3.Vector, mapMetadata ex.Map) dto.Pos {
 		Y: y,
 	}
 }
+func mapWeapon(weapon *common.Equipment) string {
+	if weapon == nil {
+		return "Unknown"
+	}
+	return weapon.String()
+}
 func mapTeam(t common.Team) dto.Team {
 	switch t {
 	case common.TeamCounterTerrorists:

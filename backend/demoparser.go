@@ -115,7 +115,7 @@ func parse(demoPath string) (dto.MatchData, error) {
 			HasKiller:      event.Killer != nil && event.Victim != event.Killer,
 			Victim:         mapPlayer(event.Victim),
 			VictimPosition: mapPosition(event.Victim.Position(), mapMetadata),
-			Weapon:         event.Weapon.String(),
+			Weapon:         mapWeapon(event.Weapon),
 			RoundNumber:    roundNumber,
 		}
 		if kill.HasKiller {
