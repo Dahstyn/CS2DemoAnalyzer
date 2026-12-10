@@ -88,12 +88,6 @@ func parse(demoPath string) (dto.MatchData, error) {
 
 	parser.RegisterEventHandler(func(rs events.RoundStart) {
 		roundNumber++
-		if roundNumber == 13 {
-			ctHalftimeScore := parser.GameState().TeamCounterTerrorists().Score()
-			tHalftimeScore := parser.GameState().TeamTerrorists().Score()
-			halftimeScore = mapScore(ctHalftimeScore, tHalftimeScore)
-
-		}
 		round := mapRoundStart(roundNumber)
 		for _, player := range parser.GameState().Participants().Playing() {
 			round.PlayerEconomy = append(round.PlayerEconomy, mapPlayerEconomy(player))
@@ -101,13 +95,16 @@ func parse(demoPath string) (dto.MatchData, error) {
 		if roundNumber == 1 {
 			addStartingTeam(round, players)
 		}
+		if roundNumber == 13 {
+			ctHalftimeScore := parser.GameState().TeamCounterTerrorists().Score()
+			tHalftimeScore := parser.GameState().TeamTerrorists().Score()
+			halftimeScore = mapScore(ctHalftimeScore, tHalftimeScore)
+		}
 		rounds = append(rounds, round)
-
 	})
 	parser.RegisterEventHandler(func(re events.RoundEnd) {
 		rounds[roundNumber-1].Winner = mapTeam(re.Winner)
 		rounds[roundNumber-1].RoundEndReason = mapRoundEndReason(re.Reason)
-
 	})
 
 	parser.RegisterEventHandler(func(event events.Kill) {
