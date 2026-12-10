@@ -4,10 +4,19 @@ import (
 	"cs2demoanalyzer/dto"
 	"fmt"
 
+	"github.com/golang/geo/r3"
+	ex "github.com/markus-wa/demoinfocs-golang/v6/examples"
 	"github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/common"
 	"github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/events"
 )
 
+func mapPosition(position r3.Vector, mapMetadata ex.Map) dto.Pos {
+	x, y := mapMetadata.TranslateScale(position.X, position.Y)
+	return dto.Pos{
+		X: x,
+		Y: y,
+	}
+}
 func mapTeam(t common.Team) dto.Team {
 	switch t {
 	case common.TeamCounterTerrorists:

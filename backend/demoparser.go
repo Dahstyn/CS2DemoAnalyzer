@@ -111,27 +111,16 @@ func parse(demoPath string) (dto.MatchData, error) {
 		if event.Victim == nil {
 			return
 		}
-
-		xv, yv := mapMetadata.TranslateScale(event.Victim.Position().X, event.Victim.Position().Y)
-
 		kill := dto.Kill{
-			HasKiller: event.Killer != nil && event.Victim != event.Killer,
-			Victim:    mapPlayer(event.Victim),
-			VictimPosition: dto.Pos{
-				X: xv,
-				Y: yv,
-			},
-			Weapon:      event.Weapon.String(),
-			RoundNumber: roundNumber,
+			HasKiller:      event.Killer != nil && event.Victim != event.Killer,
+			Victim:         mapPlayer(event.Victim),
+			VictimPosition: mapPosition(event.Victim.Position(), mapMetadata),
+			Weapon:         event.Weapon.String(),
+			RoundNumber:    roundNumber,
 		}
 		if kill.HasKiller {
 			kill.Killer = mapPlayer(event.Killer)
-
-			xk, yk := mapMetadata.TranslateScale(event.Killer.Position().X, event.Killer.Position().Y)
-			kill.KillerPosition = dto.Pos{
-				X: xk,
-				Y: yk,
-			}
+			kill.KillerPosition = mapPosition(event.Killer.Position(), mapMetadata)
 			if event.IsHeadshot {
 				headshotKills[event.Killer.UserID]++
 			}
