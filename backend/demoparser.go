@@ -21,6 +21,7 @@ func addStartingTeam(round dto.Round, players []dto.Player) {
 		}
 	}
 }
+
 func updatePlayerStats(players []dto.Player, participants []*common.Player, roundCount int, headshotkills map[int]int) {
 	for _, p := range participants {
 		for i := range players {
@@ -28,14 +29,17 @@ func updatePlayerStats(players []dto.Player, participants []*common.Player, roun
 				if p.UserID == players[i].ID {
 					var kd float32
 					var hsp float32 = 0
+					var adr float32 = 0
 					if p.Kills() > 0 {
 						hsp = float32(headshotkills[p.UserID]) / float32(p.Kills()) * 100
 					}
-
 					if p.Deaths() > 0 {
 						kd = float32(p.Kills()) / float32(p.Deaths())
 					} else {
 						kd = float32(p.Kills())
+					}
+					if roundCount > 0 {
+						adr = float32(p.TotalDamage()) / float32(roundCount)
 					}
 					players[i].Stats = &dto.Stats{
 						Kills:         p.Kills(),
@@ -44,7 +48,7 @@ func updatePlayerStats(players []dto.Player, participants []*common.Player, roun
 						Damage:        p.TotalDamage(),
 						UtilityDamage: p.UtilityDamage(),
 						MVPs:          p.MVPs(),
-						ADR:           float32(p.TotalDamage()) / float32(roundCount),
+						ADR:           adr,
 						KD:            kd,
 						HSPercentage:  hsp,
 					}
