@@ -21,7 +21,7 @@ func addStartingTeam(round dto.Round, players []dto.Player) {
 		}
 	}
 }
-func updatePlayerStats(players []dto.Player, participants []*common.Player, roundNumber int, headshotkills map[int]int) {
+func updatePlayerStats(players []dto.Player, participants []*common.Player, roundCount int, headshotkills map[int]int) {
 	for _, p := range participants {
 		for i := range players {
 			if p != nil && p.Entity != nil {
@@ -44,7 +44,7 @@ func updatePlayerStats(players []dto.Player, participants []*common.Player, roun
 						Damage:        p.TotalDamage(),
 						UtilityDamage: p.UtilityDamage(),
 						MVPs:          p.MVPs(),
-						ADR:           float32(p.TotalDamage()) / float32(roundNumber),
+						ADR:           float32(p.TotalDamage()) / float32(roundCount),
 						KD:            kd,
 						HSPercentage:  hsp,
 					}
@@ -130,9 +130,9 @@ func parse(demoPath string) (dto.MatchData, error) {
 	})
 
 	parser.RegisterEventHandler(func(e events.AnnouncementWinPanelMatch) {
-		updatePlayerStats(players, parser.GameState().Participants().All(), parser.GameState().TotalRoundsPlayed(), headshotKills)
-
+		updatePlayerStats(players, parser.GameState().Participants().All(), roundNumber, headshotKills)
 	})
+
 	err1 = parser.ParseToEnd()
 	if err1 != nil {
 		return dto.MatchData{}, err1
