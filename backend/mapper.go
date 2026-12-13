@@ -62,16 +62,20 @@ func mapRoundStart(roundNumber int) dto.Round {
 	}
 }
 func mapScore(ctScore int, tScore int) dto.Score {
-	if ctScore+tScore < 13 || ctScore+tScore > 24 {
-		return dto.Score{
-			TeamStartingCT: ctScore,
-			TeamStartingT:  tScore,
-		}
-	} else {
-		return dto.Score{
-			TeamStartingCT: tScore,
-			TeamStartingT:  ctScore,
-		}
+	totalRounds := ctScore + tScore
+	sideSwitches := 0
+	if totalRounds >= 13 {
+		sideSwitches++
+	}
+	if totalRounds >= 28 {
+		sideSwitches += 1 + (totalRounds-28)/6
+	}
+	if (sideSwitches % 2) != 0 {
+		ctScore, tScore = tScore, ctScore
+	}
+	return dto.Score{
+		TeamStartingCT: ctScore,
+		TeamStartingT:  tScore,
 	}
 }
 
