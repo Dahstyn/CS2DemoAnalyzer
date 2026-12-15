@@ -42,6 +42,7 @@ function displayMatch (data){
     mapData.replaceChildren(mapLogo, `${data.map.slice(3)}`);
     
     document.getElementById("score").textContent = `Score ${data.finalScore.teamStartingCT} : ${data.finalScore.teamStartingT} (${data.halftimeScore.teamStartingT} : ${data.halftimeScore.teamStartingCT})`
+    displayMatchMVP(data.players);
     data.players.forEach(player =>{
         const option = document.createElement("option");
         option.value = player.id;
@@ -291,6 +292,23 @@ function displayStats(data){
     })
     
 
+}
+
+function displayMatchMVP(players){
+    let mvp;
+    let mostMvps = 0;
+
+    for (const player of players) {
+        const mvps = player.stats.mvps;
+        if (mvps > mostMvps){
+            mvp = player;
+            mostMvps = mvps;
+        }
+        document.getElementById("match-mvp").hidden = !mvp;
+        if (!mvp) return;
+
+        document.getElementById("match-mvp-player").textContent = `${mvp.name.slice(0,10)} | ${mostMvps} Runden-MVPs`
+    }
 }
 
 window.addEventListener("resize", () =>{

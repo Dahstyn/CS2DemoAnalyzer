@@ -150,6 +150,28 @@ body {
     padding: 8px 16px;
     text-transform: capitalize;
 }
+#match-mvp {
+    position: relative;
+    z-index: 2;
+    margin: 20px auto 0;
+    padding: 10px;
+    text-align: center;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+#match-mvp img {
+    display: block;
+    margin: 0 auto 8px;
+    height: 90px;
+    max-width: 100%;
+    object-fit: contain;
+}
+#match-mvp-player {
+    margin-top: 4px;
+}
 
 
 fieldset {
