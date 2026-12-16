@@ -304,11 +304,11 @@ function displayMatchMVP(players){
             mvp = player;
             mostMvps = mvps;
         }
-        document.getElementById("match-mvp").hidden = !mvp;
+    }
+    document.getElementById("match-mvp").hidden = !mvp;
         if (!mvp) return;
 
         document.getElementById("match-mvp-player").textContent = `${mvp.name.slice(0,10)} | ${mostMvps} Runden-MVPs`
-    }
 }
 
 window.addEventListener("resize", () =>{
