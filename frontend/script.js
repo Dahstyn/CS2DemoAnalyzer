@@ -228,17 +228,17 @@ function showChart(data, team){
 function displayStats(data){
     const t1body = document.querySelector("#table-team1 tbody");
     const t2body = document.querySelector("#table-team2 tbody");
-    if(t1body != null){
-        t1body.replaceChildren();
+    fillTable(data, "CT", t1body);
+    fillTable(data, "T", t2body);
+}
+function fillTable (data, team, tbody) {
+    if(tbody != null){
+        tbody.replaceChildren();
     }
-    if(t2body != null){
-        t2body.replaceChildren();
-    }
-
-    data.players.filter(player => player.startingteam === "CT")
+    data.players.filter(player => player.startingteam === team)
         .sort((a, b) => b.stats.damage - a.stats.damage)
         .forEach(player => {
-        const row = t1body.insertRow();
+        const row = tbody.insertRow();
 
         [player.name.slice(0,10), player.stats.kills, player.stats.assists, player.stats.deaths, player.stats.damage, player.stats.udDamage, player.stats.mvps, (Math.round(player.stats.adr * 100)/100), (Math.round(player.stats.kd * 100)/100), (Math.round(player.stats.hsPercentage * 100)/100)]
         .forEach(value => {
@@ -246,19 +246,6 @@ function displayStats(data){
         cell.textContent = value;
         })
     })
-    data.players.filter(player => player.startingteam === "T")
-        .sort((a, b) => b.stats.damage - a.stats.damage)
-        .forEach(player => {
-        const row = t2body.insertRow();
-
-        [player.name.slice(0,10), player.stats.kills, player.stats.assists, player.stats.deaths, player.stats.damage, player.stats.udDamage, player.stats.mvps, (Math.round(player.stats.adr * 100)/100), (Math.round(player.stats.kd * 100)/100), (Math.round(player.stats.hsPercentage * 100)/100)]
-        .forEach(value => {
-            const cell = row.insertCell();
-        cell.textContent = value;
-        })
-    })
-    
-
 }
 
 function displayMatchMVP(players){
