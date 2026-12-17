@@ -325,7 +325,7 @@ uploadButton.addEventListener("click", async () => {
     uploadButton.disabled = true;
 
     
-
+    let errorMessage = "Die Anfrage an den Server ist fehlgeschlagen.";
     try {
 
         const formData = new FormData();
@@ -337,17 +337,24 @@ uploadButton.addEventListener("click", async () => {
         });
 
         if (!response.ok) {
-            throw new Error("Upload fehlgeschlagen.");
+            errorMessage = "Die Demodatei konnte nicht ausgewertet werden.";
+            throw new Error(`HTTP-Fehler ${response.status}`);
         }
-
+        errorMessage = "Die Antwort des Servers konnte nicht verarbeitet werden.";
         const data = await response.json();
-        sessionStorage.setItem("matchData", JSON.stringify(data));
-
+        try{
+            sessionStorage.removeItem("matchData");
+            sessionStorage.setItem("matchData", JSON.stringify(data));
+        }catch (error){
+            console.warn(error);
+            alert("Die Analyse kann angezeigt, aber nicht für ein ein erneutes Laden der Seite gespeichert werden.")
+        }
+        errorMessage = "Die Analysedaten konnten nicht dargestellt werden."
         showPage("heatmap");
         displayMatch(data);
     } catch (error) {
         console.error(error);
-        alert("Die Datei konnte nicht hochgeladen werden. Bitte wähle eine vollständige Demodatei aus.");
+        alert(errorMessage);
     }finally{
         loader.hidden = true;
         uploadButton.disabled = false;
@@ -382,7 +389,11 @@ function showPage(id){
     if(id === "heatmap"){
         updateHeatmap();
     }
-    sessionStorage.setItem("activePage", id);
+    try{
+        sessionStorage.setItem("activePage", id);
+    }catch (error) {
+        console.warn(error);
+    }
 }
 navbar.addEventListener('click', event => {
     const button = event.target.closest("button[data-page]");
