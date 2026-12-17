@@ -57,8 +57,7 @@ function displayMatch (data){
     });
     fillComboboxByTeam(data);
 
-    radar.onload = () => {    
-        config.radius = calcRad(radar);
+    radar.onload = () => {
         updateHeatmap(); 
     };
     radar.src = `assets/radar/${data.map}.jpg`;
@@ -68,6 +67,7 @@ function displayMatch (data){
     showChart(data, selectedTeamOfChart);
     displayStats(data);
 }
+
 function fillComboboxByTeam(data){
     if (selectedTeamOfChart === "CT" || selectedTeamOfChart === "T"){
         data.players.filter(player => player.startingteam === selectedTeamOfChart).forEach(player =>{
@@ -78,6 +78,7 @@ function fillComboboxByTeam(data){
         });
     }else{console.error}
 }
+
 function emptyComboboxByTeam(){
     const playerOption = document.querySelectorAll('#chartcombobox option:not([value="default"])');
     if (typeof playerOption !== "undefined" ){
@@ -86,87 +87,53 @@ function emptyComboboxByTeam(){
 }
 
 function updateHeatmap(){
+    const pId = hmcombobox.value
     if(!matchData || radar.naturalHeight === 0 || radar.naturalWidth === 0 || radar.clientHeight === 0 || radar.clientWidth === 0 ){
         return;
     }
-    if(getActiveRadioButton().value == "victim"){
-                renderDeathHeatmap(matchData, radar, config);
-            }else {renderKillHeatmap(matchData, radar, config);}
+    renderHeatmap(matchData, radar, config, getActiveRadioButton().value, pId);
 }
 
-function renderKillHeatmap(data, radar, config){
-
-    const oldCanvases = document.getElementById("HC").querySelectorAll("canvas");
+function renderHeatmap(data, radar, config, type, pId){
+    const oldCanvases = hc.querySelectorAll("canvas");
     oldCanvases.forEach(canvas => canvas.remove());
 
     config.radius = calcRad(radar);
-    const points = createKillPoints(data, radar);
+    const points = createPoints(data, radar, type, pId);
 
-    const killHeatmapInstance = h337.create({
+    const heatmapInstance = h337.create({
         ...config,
         container: hc,
     });
-
-    killHeatmapInstance.setData({
+    heatmapInstance.setData({
         min: 0,
         max: 2.5,
         data: points
     });  
 }
 
-function renderDeathHeatmap(data, radar, config){
-
-    const oldCanvases = document.getElementById("HC").querySelectorAll("canvas");
-    oldCanvases.forEach(canvas => canvas.remove());
-    
-    config.radius = calcRad(radar);
-    const points = createDeathPoints(data, radar);
-
-    const deathHeatmapInstance = h337.create({
-        ...config,
-        container: hc,
-    });
-
-
-    deathHeatmapInstance.setData({
-        min: 0,
-        max: 2.5,
-        data: points
-    });  
-}
 function calcRad(radar){
     return Math.max(5, Math.round(radar.clientWidth * 0.02));
 }
-function createKillPoints(data, radar){
+
+function createPoints(data, radar, type, pId){
+    const isKill = "killer" === type;
     const maxRounds = data.finalScore.teamStartingCT + data.finalScore.teamStartingT;
-    const pId = hmcombobox.value;
     const scaleX = radar.clientWidth / radar.naturalWidth;
     const scaleY = radar.clientHeight / radar.naturalHeight;
-
+    
     return data.kills
         .filter(kill => kill.roundNumber <= maxRounds)
-        .filter(kill => kill.haskiller && kill.killer.id !== kill.victim.id)
-        .filter(kill => pId === "default" || kill.killer.id == pId)
-        .map(kill => ({
-            x: Math.round(kill.kposition.x * scaleX),
-            y: Math.round(kill.kposition.y * scaleY),
+        .filter(kill => !isKill || (kill.haskiller && kill.killer.id !== kill.victim.id))
+        .filter(kill => pId === "default" || (isKill ? kill.killer.id : kill.victim.id) == pId)
+        .map(kill => {
+            const position = (isKill ? kill.kposition : kill.vposition);
+            return { 
+            x: Math.round(position.x * scaleX),
+            y: Math.round(position.y * scaleY),
             value: 1
-        }));
-}
-
-function createDeathPoints(data, radar){
-    const maxRounds = data.finalScore.teamStartingCT + data.finalScore.teamStartingT;
-    const pId = hmcombobox.value;
-    const scaleX = radar.clientWidth / radar.naturalWidth;
-    const scaleY = radar.clientHeight / radar.naturalHeight;
-
-    return data.kills
-        .filter(kill => kill.roundNumber <= maxRounds)
-        .filter(kill => pId === "default" || kill.victim.id == pId).map(kill => ({
-        x: Math.round(kill.vposition.x * scaleX),
-        y: Math.round(kill.vposition.y * scaleY),
-        value: 1
-    }));
+            };
+        });
 }
 
 function getActiveRadioButton(){
@@ -320,12 +287,12 @@ window.addEventListener("resize", () =>{
 
 killRadioButton.addEventListener('change', (event) => {
     if(event.target.checked){
-        renderKillHeatmap(matchData, radar, config);
+        updateHeatmap();
     }
 })
 deathRadioButton.addEventListener('change', (event) => {
     if(event.target.checked){
-        renderDeathHeatmap(matchData, radar, config);
+        updateHeatmap();
     }
 })
 
