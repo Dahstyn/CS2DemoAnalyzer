@@ -266,10 +266,7 @@ function displayMatchMVP(players){
 }
 
 window.addEventListener("resize", () =>{
-    
-    if(radar.complete){
-        radar.dispatchEvent(new Event("load"))
-    }
+   updateHeatmap();
 })
 
 killRadioButton.addEventListener('change', (event) => {
