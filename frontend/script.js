@@ -179,16 +179,18 @@ function renderKillfeed(data, startingTeamCT, startingTeamT){
             }
 
             if(kill.roundNumber >= 13 && kill.roundNumber <= 27){
-                if(killer.className == "ct"){killer.className = "t"}
-                else if(killer.className == "t"){killer.className = "ct"}
-
-                if(victim.className == "ct"){victim.className = "t"}
-                else if(victim.className == "t"){victim.className = "ct"}
+                killer.className = switchTeam(killer.className);
+                victim.className = switchTeam(victim.className);
             }
             killEvent.append(killer, weapon, victim)
             killfeed.append(killEvent);
         }
     })
+}
+function switchTeam(className){
+    if(className == "ct"){className = "t"}
+                else if(className == "t"){className = "ct"}
+    return className;
 }
 function showChart(data, team){
     if (!data) {
