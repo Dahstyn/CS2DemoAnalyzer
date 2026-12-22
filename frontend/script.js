@@ -242,7 +242,7 @@ function fillTable (data, team, tbody) {
         .forEach(player => {
         const row = tbody.insertRow();
 
-        [player.name.slice(0,10), player.stats.kills, player.stats.assists, player.stats.deaths, player.stats.damage, player.stats.udDamage, player.stats.mvps, (Math.round(player.stats.adr * 100)/100), (Math.round(player.stats.kd * 100)/100), (Math.round(player.stats.hsPercentage * 100)/100)]
+        [player.name.slice(0,10), player.stats.kills, player.stats.assists, player.stats.deaths, player.stats.damage, player.stats.udDamage, player.stats.mvps, (Math.round(player.stats.adr)), (Math.round(player.stats.kd * 100)/100), `${(Math.round(player.stats.hsPercentage))}%`]
         .forEach(value => {
             const cell = row.insertCell();
         cell.textContent = value;
