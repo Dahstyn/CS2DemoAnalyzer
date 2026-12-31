@@ -23,7 +23,7 @@ func addStartingTeam(round dto.Round, players []dto.Player) {
 	}
 }
 
-func updatePlayerStats(players []dto.Player, participants []*common.Player, roundCount int, headshotkills map[int]int) {
+func updatePlayerStats(players []dto.Player, participants []*common.Player, roundCount int, headshotkills map[int]int, hasOvertime bool) {
 	for _, p := range participants {
 		for i := range players {
 			if p != nil && p.Entity != nil {
@@ -35,7 +35,11 @@ func updatePlayerStats(players []dto.Player, participants []*common.Player, roun
 						hsp = float32(headshotkills[p.UserID]) / float32(p.Kills()) * 100
 					}
 					if p.Deaths() > 0 {
-						kd = float32(p.Kills()) / float32(p.Deaths())
+						if hasOvertime {
+							kd = float32(p.Kills()) / float32(p.Deaths())
+						} else {
+							kd = float32(p.Kills()*100/p.Deaths()) / 100
+						}
 					} else {
 						kd = float32(p.Kills())
 					}
@@ -135,7 +139,10 @@ func parse(demoPath string) (dto.MatchData, error) {
 	})
 
 	parser.RegisterEventHandler(func(e events.AnnouncementWinPanelMatch) {
-		updatePlayerStats(players, parser.GameState().Participants().All(), roundNumber, headshotKills)
+		ctScore := parser.GameState().TeamCounterTerrorists().Score()
+		tScore := parser.GameState().TeamTerrorists().Score()
+		hasOvertime := ctScore+tScore > 24
+		updatePlayerStats(players, parser.GameState().Participants().All(), roundNumber, headshotKills, hasOvertime)
 	})
 
 	err1 = parser.ParseToEnd(context.Background())
