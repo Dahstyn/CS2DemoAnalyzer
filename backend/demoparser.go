@@ -1,10 +1,11 @@
 package main
 
 import (
+	"context"
 	"cs2demoanalyzer/dto"
 	"os"
 
-	ex "github.com/markus-wa/demoinfocs-golang/v6/examples"
+	ex "github.com/markus-wa/demoinfocs-golang/v5/examples"
 	demoinfocs "github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs"
 	"github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/common"
 	events "github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/events"
@@ -137,7 +138,7 @@ func parse(demoPath string) (dto.MatchData, error) {
 		updatePlayerStats(players, parser.GameState().Participants().All(), roundNumber, headshotKills)
 	})
 
-	err1 = parser.ParseToEnd()
+	err1 = parser.ParseToEnd(context.Background())
 	if err1 != nil {
 		return dto.MatchData{}, err1
 	}

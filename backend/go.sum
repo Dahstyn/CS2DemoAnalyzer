@@ -22,8 +22,12 @@ github.com/markus-wa/demoinfocs-golang v1.11.0 h1:0VSWmeZ8kOeQIpit1+Kisf2KLtcCos
 github.com/markus-wa/demoinfocs-golang v1.11.0/go.mod h1:89I5cRCmxICDQHt0KzWURFhGgKstC1rwqUrsmVckDcM=
 github.com/markus-wa/demoinfocs-golang/v5 v5.2.0 h1:hvSXyE9AUvqO4t25a9bqyMIvcwM/Wx9jO/7gPejTSkE=
 github.com/markus-wa/demoinfocs-golang/v5 v5.2.0/go.mod h1:JG2eu06s72JijIJDR7wnCSqgLtuOjhHQMtT8piem0Lw=
+github.com/markus-wa/demoinfocs-golang/v5 v5.3.0 h1:r0af/miT4wECe9vgWi9StWhDBCfbqNQOVWwehk3CoX8=
+github.com/markus-wa/demoinfocs-golang/v5 v5.3.0/go.mod h1:sGFVJ6Vjzsv+2LHKn8RR9NX9gCepsxiVLl4MpOf0/wQ=
 github.com/markus-wa/demoinfocs-golang/v6 v6.0.0-alpha.0 h1:2Y2pkCGRn1ybetvKRgRRXIQzbjcSgTdoCB2nhVwvNpU=
 github.com/markus-wa/demoinfocs-golang/v6 v6.0.0-alpha.0/go.mod h1:PPBZmwrJ8/gNlCS3ypKrGroe6KrsVpMoK6cCycz4CaQ=
+github.com/markus-wa/demoinfocs-golang/v6 v6.0.0-rc.2 h1:BEPPui42Hw4MaZVv4YuV6PTqhbqjOfPTGT2QAeFnFtw=
+github.com/markus-wa/demoinfocs-golang/v6 v6.0.0-rc.2/go.mod h1:gPCrwLddSsCqjMAc5QL235UmXom/Qmr82b+EyXQW04A=
 github.com/markus-wa/go-heatmap/v2 v2.0.0 h1:mskJwvbESraWLBly+XTv555PVla1e8C2iSrkmS/Gv+Y=
 github.com/markus-wa/go-heatmap/v2 v2.0.0/go.mod h1:ETqmIODsmcKAjGPmXkkMS+sFMUk81Xcr7XINxWzNcBw=
 github.com/markus-wa/go-unassert v0.1.2 h1:uXWlMDa8JVtc4RgNq4XJIjyRejv9MOVuy/E0VECPxxo=
@@ -38,6 +42,10 @@ github.com/markus-wa/godispatch v1.2.1 h1:Bj6blK4xJ/72pDi0rprVYluOGW9CV55FUDFPAp
 github.com/markus-wa/godispatch v1.2.1/go.mod h1:GNzV7xdnZ9+VBi0z+hma9oUQrJmtqRrqyAuGKTTTcKY=
 github.com/markus-wa/godispatch v1.4.1 h1:Cdff5x33ShuX3sDmUbYWejk7tOuoHErFYMhUc2h7sLc=
 github.com/markus-wa/godispatch v1.4.1/go.mod h1:tk8L0yzLO4oAcFwM2sABMge0HRDJMdE8E7xm4gK/+xM=
+github.com/markus-wa/godispatch v1.5.1 h1:cPLs9RKUn7EZvinLo5LDXvb7jHzukL7DNtz0bbOHvZs=
+github.com/markus-wa/godispatch v1.5.1/go.mod h1:tk8L0yzLO4oAcFwM2sABMge0HRDJMdE8E7xm4gK/+xM=
+github.com/markus-wa/ice-cipher-go v1.0.0 h1:BGOcNHBjIY+4GHysW/UR0x0597OfZEhvn1OSb5Wxs8o=
+github.com/markus-wa/ice-cipher-go v1.0.0/go.mod h1:JIsht5Oa9P50VnGJTvH2a6nkOqDFJbUeU1YRZYvdplw=
 github.com/markus-wa/quickhull-go/v2 v2.1.0 h1:DA2pzEzH0k5CEnlUsouRqNdD+jzNFb4DBhrX4Hpa5So=
 github.com/markus-wa/quickhull-go/v2 v2.1.0/go.mod h1:bOlBUpIzGSMMhHX0f9N8CQs0VZD4nnPeta0OocH7m4o=
 github.com/markus-wa/quickhull-go/v2 v2.2.0 h1:rB99NLYeUHoZQ/aNRcGOGqjNBGmrOaRxdtqTnsTUPTA=

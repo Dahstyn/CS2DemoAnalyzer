@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/golang/geo/r3"
-	ex "github.com/markus-wa/demoinfocs-golang/v6/examples"
+	ex "github.com/markus-wa/demoinfocs-golang/v5/examples"
 	"github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/common"
 	"github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/events"
 )
